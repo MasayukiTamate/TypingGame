@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "history": [
+    {
+      "datetime": "2026-02-27 10:45:04",
+      "wpm": 0.0,
+      "accuracy": 100.0,
+      "total_correct": 0,
+      "total_miss": 0,
+      "words_completed": 0,
+      "score": 0,
+      "top5_miss_keys": [],
+      "elapsed_seconds": 16.8
+    }
+  ]
+}

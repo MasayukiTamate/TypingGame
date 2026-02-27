@@ -72,19 +72,30 @@ class DataManager:
         if os.path.exists(self.words_path):
             with open(self.words_path, "r", encoding="utf-8") as f:
                 data = json.load(f)
-                return data.get("words", [])
+                # 旧フォーマット互換
+                if isinstance(data, dict):
+                    data = data.get("words", [])
+                # インデックスから id を付与
+                for i, w in enumerate(data):
+                    w["id"] = i + 1
+                return data
         # 初回: デフォルト単語を保存
         self.save_words(DEFAULT_WORDS)
-        return list(DEFAULT_WORDS)
+        return [dict(w, id=i+1) for i, w in enumerate(DEFAULT_WORDS)]
 
     def save_words(self, words):
+        data = []
+        for w in words:
+            entry = {"japanese": w["japanese"]}
+            reading = w.get("reading", w["japanese"])
+            if reading != w["japanese"]:
+                entry["reading"] = reading
+            data.append(entry)
         with open(self.words_path, "w", encoding="utf-8") as f:
-            json.dump({"version": 1, "words": words}, f, ensure_ascii=False, indent=2)
+            json.dump(data, f, ensure_ascii=False, indent=2)
 
     def next_word_id(self, words):
-        if not words:
-            return 1
-        return max(w.get("id", 0) for w in words) + 1
+        return len(words) + 1
 
     # --- Scores ---
     def load_scores(self):
